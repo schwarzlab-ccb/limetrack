@@ -30,63 +30,14 @@ Florian Heyl, Jonas Gassenschmidt, Lukas Heine, Frederik Voigt, Jens Kleesiek, O
 - Working knowledge of Django and Python
 
 ---
-
-## Customizing LiMeTrack for Your Project
-
-To use LiMeTrack with your own data model, you’ll need to adjust several components:
-
-### 1. Define Model Fields, Permissions, and Validators
-
-LiMeTrack is built on Django's ORM. Define your data fields in `backend/gui/model.py`.
-In our reference use case, a single model is split into multiple *sections* to manage user permissions (`end_of_model_section_dict` & `permissions`).
-
-User permissions can be defined for the ability to:
-1. **Fill in** empty fields of specified sections
-2. **Edit** pre-filled fields
-3. **Add** new records
-4. **Delete** existing records
-
-All permission logic is embedded within the model class itself.
-
-### 2. Modify the Model Form
-
-The model is rendered as a single unified form in the frontend, located in `backend/gui/forms/forms.py`.
-The module `backend/gui/utils/model_to_form.py` transforms the model structure into the appropriate form layout and logic.
-
-We display the full form to all users but restrict interaction based on permissions:
-- Fields not permitted for editing are disabled and grayed out.
-- Omics-related fields are only visible to users with the relevant permissions.
-
-### 3. Update Templates and Example Files
-
-In `backend/gui/views/download_views.py`, the `example_sample` list provides a mock sample demonstrating what a fully completed entry should look like.
-You can find sample upload files in the `csv-files/` directory (CSV and XLSX formats).
-These should be updated to reflect changes to your data model.
-
-### 4. Adapt Column Filters in the Samples Table
-
-Column filters are defined in `backend/gui/forms/forms.py`.
-These filters allow users to toggle between relevant subsets of data for clarity.
-
-Filtering logic is implemented in `backend/gui/views/samples_view.py`, which references predefined lists of fields that correspond to:
-- Model sections
-- Logical field groupings relevant to specific workflows
-
-### 5. Update Selenium Test Cases
-
-We use Selenium for basic integration testing, simulating user input for both form-based and file-upload workflows.
-Form inputs in particular will require updating to reflect changes in your model.
-Tests are located in `backend/gui/selenium/`.
-
-### 6. Additional Information
-
-Refer to inline code documentation throughout the project for further details.
-
----
-
 ## Getting Started
 
-> ⚠️ **Important:** This repository is not intended for production use without thorough review and adaptation to your specific project requirements.
+> ⚠️ **Important:** This repository is not intended for production use without thorough review and possibly adaptation to your specific project requirements. See section Customizing LiMeTrack for Your Project for more information.
+
+### Prepare configs
+```bash
+cp backend/gui/_models.py backend/gui/models.py && cp backend/gui/_config backend/gui/config
+```
 
 ### Local Development & Debugging
 
@@ -102,3 +53,92 @@ docker exec -it limetrack-saturn3sample-django-1 sh
 # now, in the container:
 python manage.py createsuperuser
 ```
+
+
+---
+
+## Customizing LiMeTrack for Your Project
+
+To use LiMeTrack with your own data model, you’ll need to adjust several components before launching the application the first time.
+
+### 1. Define Model Fields, Permissions, and Validators
+
+# Model
+LiMeTrack is built on Django's ORM.
+We provide a slim "HistopathologicalSample" model intended to be used as a base model.
+You can define your custom data fields or even re-define the model entirely in `backend/gui/model.py`.
+
+At least make sure the variables SAMPLE_CODE_NAME & PATIENT_IDENTIFIER_NAME are set to the name of the 
+Python variable of your sample code ande your patient identifier name defined in `backend/gui/model.py`.
+
+# Validators
+Custom validators are to be added/modified in `backend/gui/utils/validators.py`
+
+# Sections
+In our reference use case, a single model is split into multiple *sections* 
+Configure these sections in `backend/gui/config/sections.py -> section_dict`. 
+If you don't require sections, declare one section having all the fields.
+
+# Permissions
+User's "functional" permissions can be defined for the ability to:
+1. **Fill in** empty fields of specified sections
+2. **Edit** pre-filled fields of specified sections
+3. **Add** new records
+4. **Delete** existing records
+
+All permission logic is embedded within the model class itself.
+Go to the admin dashboard https://sample_tracker.your_domain:PORT/admin to assign functional & section permissions.
+
+# Example File
+Adapt example_sample.py in backend/gui/config/
+
+### 2. Modify the Model Form
+
+The model is rendered as a single unified form in the frontend.
+The module `backend/gui/utils/model_to_form.py` transforms the model structure into the appropriate form layout and logic.
+
+We display the full form to all users but restrict interaction based on permissions:
+- Fields not permitted for editing are disabled and grayed out.
+- Fields defined in `backend/gui/config/sections.py` `hidden_sections` are only visible to users with the relevant permissions.
+
+
+In `backend/gui/views/download_views.py`, the `example_sample` list provides a mock sample demonstrating what a fully completed entry should look like.
+You can find sample upload files in the `csv-files/` directory (CSV and XLSX formats).
+These should be updated to reflect changes to your data model.
+
+### 4. Adapt Column Filters in the Samples Table
+
+Column filters are defined in `backend/gui/forms/forms.py`.
+These filters allow users to toggle between relevant subsets of data for clarity.
+
+Filtering logic is implemented in `backend/gui/views/samples_view.py`, which references predefined lists of fields that correspond to:
+- Model sections
+- Logical field groupings relevant to specific workflows
+
+### 6. Additional Information
+
+Refer to inline code documentation throughout the project for further details.
+
+---
+### Detailed Information
+
+# -- SECTIONS AND PERMISSION MANAGEMENT ---
+In LiMeTrack the django model is split into 'sections' (e.g., Recruiter, Single Cell Lab ...) 
+which users can access only if they have the respective permissions.
+For the forms in the front-end this means, that form fields
+a user has no permissions to edit are greyed out and disabled.
+In the back-end, data input is handled in a similar way.
+Data is processed only for the sections a user has permissions to access.
+
+2 fields are idependent of these sections and not editable:
+id (generated automatically by django)
+created (time stamp)
+
+New samples can only be created by users with the permission
+to create new records ("gui.add_histopathologicalsample" permission).
+Other users utilize the sample code to refer to existing samples in order to edit
+the sample's sections they're allowed to change.
+
+Data fields that are already filled with data can only
+be changed by users that have the
+"gui.change_histopathologicalsample" permission.

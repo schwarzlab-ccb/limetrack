@@ -11,7 +11,7 @@ class TestUpload(BasicTestClass):
         self.login("root", "root")
         self.sat3_sample_code = "S3C-TESTY-0-M1-V-R1"
 
-        self.upload_file("one_record.csv")
+        self.upload_file("test_record.csv")
         # download
         self.driver.find_element(By.ID, "all-samples-nav").click()
         self.driver.find_element(
@@ -34,7 +34,7 @@ class TestUpload(BasicTestClass):
 
         for user in user_names:
             self.login(user, "test4life")
-            self.upload_file("one_record.csv")
+            self.upload_file("test_record.csv")
             self.check_upload()
             self.logout()
 
@@ -48,7 +48,7 @@ class TestUpload(BasicTestClass):
 
         for user in user_names:
             self.login(user, "test4life")
-            self.upload_file("one_record.csv")
+            self.upload_file("test_record.csv")
             self.check_upload()
             self.logout()
 

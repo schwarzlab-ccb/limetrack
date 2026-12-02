@@ -2,8 +2,6 @@
 # keys: sections
 # values: list of fields that belong to this section
 #         make sure the values are equal to the models.py variable names
-# the sorting here determines the sorting in the sample tracking table
-
 section_dict = {
     "recruiter": [
         "recruiting_site",
@@ -85,9 +83,10 @@ section_dict = {
 }
 
 # which data is patient specific and independent of sample data
+# important for patient search in form view.
 patient_data_fields = ["recruting_site", "patient_identifier", "sex", "died"]
 
-# display names of sections in UI
+# display section names in UI
 verbose_section_names = {
     "recruiter": "Recruiter",
     "tum": "TUM",
@@ -98,6 +97,6 @@ verbose_section_names = {
     "omicspath": "ODCF"
     }
 
-# hide sections' fields instead of only disabling
+# hide sections' fields instead of disabling
 # them in the sample tracking form for unauthorized users
 hidden_sections = ["omicspath"]

@@ -229,10 +229,9 @@ Sample Tracking
 {# a script that autofills a field with content of another field #}
 <script>
   function autoFillPatient(val) {
-
-    var x = document.getElementById("id_saturn3_sample_code_1");
-    x.setAttribute("value", val);
-
+    if (JSON.parse(document.getElementById('custom_sample_code_script').textContent)){
+      var x = document.getElementById("id_saturn3_sample_code_1");
+      x.setAttribute("value", val);}
   }
 </script>
 

@@ -13,3 +13,7 @@ backend/static/
 !backend/gui/static/gui/img
 .pytest_cache
 backend/gui/migrations
+
+# config
+config/
+models.py

@@ -27,47 +27,17 @@ PATIENT_IDENTIFIER_NAME = "patient_identifier"
 
 class HistopathologicalSample(models.Model):
     """
-    --- PERMISSION MANAGEMENT ---
-    In the SATURN3 Sample Tracker the model is split into
-    7 'sections' (e.g., SPL, Recruiter ...) which
-    users can access only if they have the respective permissions.
-    For the forms in the front-end this means, that form fields
-    a user has no permissions to edit are greyed out and disabled.
-    In the back-end, data input is handled in a similar way.
-    Data is processed only for the sections a user has permissions to edit.
-
-    2 fields are idependent of these sections and not editable:
-    id (generated automatically by django)
-    created (time stamp)
-
-    New samples can only be created by users with the permission
-    to create new records ("gui.add_histopathologicalsample" permission).
-    Other users utilize the sat3 sample code
-    to refer to existing samples in order to edit
-    the sample's sections they're allowed to change.
-
-    Data fields that are already filled with data can only
-    be changed by users that have the
-    "gui.change_histopathologicalsample" permission.
-
     --- IMPORTANT INSTRUCTIONS ---
     When adding fields to the model or
     especially creating a whole new model or multiple models,
-    remember to make changes to the dependent code accordingly.
+    remember to make changes to the dependent code & config accordingly.
 
-    Meaning: go to forms.py & utils/model_to_form and make sure
-    the model is transformed to a form (or multiple forms) correctly.
-
-    Don't forget to change the downloadable
-    template csv file (views/download_views.py)
-    and to adapt the test csv files (at least the one_record.csv file).
-
-    Last but not least include the
-    new fields into the selenium integration tests. (gui/selenium/)
-    This includes also the create_test_users.py script for the github actions
-
-    If your changes of the model affect the last field of a section:
-    Edit the end_of_model_section_dict accordingly.
+    Meaning:
+    1) Make sure SAMPLE_CODE_NAME and PATIENT_IDENTIFIER_NAME contain the
+    name of your sample code and patient identifier variable.
+    2) Adapt example_sample.py, model_choices.py, sample_table_interface.py
+    & sections.py in backend/gui/config/
+    3) 
 
     --- APPLY YOUR OWN MODEL ---
     If you intend to use your own model and create a new class

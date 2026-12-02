@@ -33,29 +33,31 @@ if (exampleModal) {
     const thead = document.createElement("thead");
     const tbody = document.createElement("tbody");
 
-    var sat3 = "";
+    var sample_code = "";
     for (var pair of formData.entries()) {
       if (pair[0] != "csrfmiddlewaretoken") {
         // custom SATURN3 Sample Code
+        // if you need a custom Sample Code Field you can handle how it is displayed
+        // in the confirmation modal here
         if (JSON.parse(document.getElementById('custom_sample_code_script').textContent)
             && pair[0].includes(document.getElementById('sample_code_name_script').textContent))
           {
           if (pair[0].includes("saturn3_sample_code_")) {
-              sat3 = sat3.concat(pair[1].toString());
+              sample_code = sample_code.concat(pair[1].toString());
 
               if (
                 pair[0] != "saturn3_sample_code_3" &&
                 pair[0] != "saturn3_sample_code_6" &&
                 pair[0] != "saturn3_sample_code_7"
               ) {
-                sat3 = sat3.concat("-");
+                sample_code = sample_code.concat("-");
               }
 
               if ("saturn3_sample_code_7" != pair[0]) {
                 continue;
               }
               var name = "saturn3_sample_code";
-              var value = sat3;
+              var value = sample_code;
             } 
           }
         else {

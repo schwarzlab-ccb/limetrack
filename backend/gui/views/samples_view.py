@@ -73,6 +73,9 @@ class SomeSamplesView(LoginRequiredMixin, TemplateView):
         offset = int(request.GET.get("offset", 0))
         subset = slice(offset, offset + limit)
 
+        # place sample code name at index 1 to have it at leftmost position in
+        # the table
+        # ID is index 0 but not displayed.
         column_names.remove(field_to_verbose[SAMPLE_CODE_NAME])
         column_names.insert(1, field_to_verbose[SAMPLE_CODE_NAME])
 
