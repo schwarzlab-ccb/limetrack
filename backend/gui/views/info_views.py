@@ -6,6 +6,7 @@ from django.views.generic import TemplateView
 from django.shortcuts import render
 from typing import Any
 import logging
+from ..config.general import SAMPLE_CODE_CUSTOM_FIELD
 
 app_log = logging.getLogger("s3sample")
 
@@ -19,7 +20,8 @@ class FAQView(LoginRequiredMixin, TemplateView):
     ) -> HttpResponse:
         template_name = "gui/faq.html"
         context = {
-            "user": request.user.get_username()
+            "user": request.user.get_username(),
+            "custom_sample_field": SAMPLE_CODE_CUSTOM_FIELD
         }
 
         return render(request, template_name, context=context)

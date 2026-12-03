@@ -34,15 +34,22 @@ Florian Heyl, Jonas Gassenschmidt, Lukas Heine, Frederik Voigt, Jens Kleesiek, O
 
 > ⚠️ **Important:** This repository is not intended for production use without thorough review and possibly adaptation to your specific project requirements. See section Customizing LiMeTrack for Your Project for more information.
 
-### Prepare configs
+### Prepare and adapt configs
 ```bash
-cp backend/gui/_models.py backend/gui/models.py && cp backend/gui/_config backend/gui/config
+cp backend/gui/_models.py backend/gui/models.py && cp -r backend/gui/_config backend/gui/config
 ```
+Configure at least backend/gui/config/general.py & backend/gui/config/project_resources.py according to the needs of your project.
+Check section "Customizing LiMeTrack for Your Project" for more detailed information.
 
 ### Local Development & Debugging
 
 ```bash
 docker compose -f docker-compose-local.yml -f docker-compose-develop.yml up --remove-orphans
+```
+
+### Production
+```bash
+docker compose -f docker-compose.yml -f docker-compose-develop.yml up --remove-orphans
 ```
 
 Afterwards, create a first user for login:
@@ -101,28 +108,17 @@ We display the full form to all users but restrict interaction based on permissi
 - Fields not permitted for editing are disabled and grayed out.
 - Fields defined in `backend/gui/config/sections.py` `hidden_sections` are only visible to users with the relevant permissions.
 
+### 3. Adapt Samples Table Display
+Adapt `backend/gui/config/sample_table_interface.py`
+You can configure extra column filters for the Sample Table amd customize group filters.
 
-In `backend/gui/views/download_views.py`, the `example_sample` list provides a mock sample demonstrating what a fully completed entry should look like.
-You can find sample upload files in the `csv-files/` directory (CSV and XLSX formats).
-These should be updated to reflect changes to your data model.
-
-### 4. Adapt Column Filters in the Samples Table
-
-Column filters are defined in `backend/gui/forms/forms.py`.
-These filters allow users to toggle between relevant subsets of data for clarity.
-
-Filtering logic is implemented in `backend/gui/views/samples_view.py`, which references predefined lists of fields that correspond to:
-- Model sections
-- Logical field groupings relevant to specific workflows
-
-### 6. Additional Information
-
+### 4. Additional Information
 Refer to inline code documentation throughout the project for further details.
 
 ---
 ### Detailed Information
 
-# -- SECTIONS AND PERMISSION MANAGEMENT ---
+# --- SECTIONS AND PERMISSION MANAGEMENT ---
 In LiMeTrack the django model is split into 'sections' (e.g., Recruiter, Single Cell Lab ...) 
 which users can access only if they have the respective permissions.
 For the forms in the front-end this means, that form fields

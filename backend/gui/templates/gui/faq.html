@@ -95,7 +95,7 @@
           </div>
         </div>
       </div>
-      
+      {% if custom_sample_field %}
       <div class="accordion-item">
         <h2 class="accordion-header">
           <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFive" aria-expanded="false" aria-controls="collapseFive">
@@ -104,6 +104,7 @@
         </h2>
         <div id="collapseFive" class="accordion-collapse collapse" data-bs-parent="#accordionExample">
           <div class="accordion-body">
+            <p> {{ custom_sample_field }} </p>
               <p><b>Example sample code:</b>&nbsp;S3M-P4IHK-1-M1-V-D1</p>
               <table class="table">
                 <thead class="thead-dark">
@@ -290,6 +291,7 @@
           </div>
         </div>
       </div>
+      {% endif %}
     </div>
   </div>
 </div>
