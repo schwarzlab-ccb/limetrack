@@ -5,6 +5,8 @@ DEFAULT_INFOTEXT = (
        "around sample collection."
    )
 
+# Project resources are a collection of URLs provided on the home page
+# Define them here
 PROJECT_RESOURCES = [
        {
            "id": "saturn3",

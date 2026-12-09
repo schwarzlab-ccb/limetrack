@@ -5,10 +5,47 @@
   Home
 {% endblock title %}
 
+{% comment %}
+  Homepage with two variants, switched by the boolean `project_resources`:
+
+  project_resources_on is True:
+      All sections: Project Resources + Info panel, Meetings,
+      Navigation buttons, Changelog.
+
+  project_resources_on is False:
+      Only the Navigation buttons and the Changelog
+      (Project Resources and Meetings disappear).
+
+  Expected context:
+  - project_resources_on : bool (a list also works – only its truthiness is used)
+  - project_resources    : list of resource objects with the attributes
+                        id, title, url, image, image_width, icon, infotext
+                        (only used when project_resources is True)
+  - default_infotext, meetings (only used when True)
+  - changelog (always used)
+{% endcomment %}
+
 {% block content %}
-<div class="containerino">    
-    
+<div class="containerino">
+
+    <style>
+        /* big navigation cards in the site palette (cf. .container-homepage / .btn-square-md) */
+        .home-nav-card {
+            border: 1px solid rgba(20, 40, 100, 0.1);
+            border-radius: 3px;
+            background-color: rgba(20, 40, 100, 0.04);
+            transition: background-color 0.15s ease-in-out, border-color 0.15s ease-in-out;
+        }
+        a:hover .home-nav-card,
+        a:focus .home-nav-card {
+            background-color: rgba(20, 40, 100, 0.09);
+            border-color: rgba(20, 40, 100, 0.3);
+        }
+    </style>
+
     <div class="container">
+
+        {% if project_resources_on %}
         <div class="row mt-4">
             <div class="col-7">
                 <div class="h-100 container-homepage" data-default-infotext="{{ default_infotext }}">
@@ -83,26 +120,83 @@
                                 </tr>
                                 {% endfor %}
                             </tbody>
-                      </table> 
+                      </table>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+
+        {# Navigation buttons – always shown #}
+        <div class="row mt-4">
+            <div class="col-12">
+                <div class="container-homepage">
+                    <h2>Navigation</h2>
+                    <hr>
+                    <p class="pb-3">Choose where you want to go:</p>
+
+                    <div class="row row-cols-1 row-cols-sm-2 row-cols-xl-4 g-3">
+                        <div class="col">
+                            <a href="{% url "sample_tracking" %}" class="text-decoration-none" id="home-btn-sample-tracking">
+                                <div class="card card-body h-100 home-nav-card d-flex flex-column align-items-center text-center p-4">
+                                    <i class="bi bi-pencil-square" style="font-size: 3rem; color: rgba(20, 40, 100, 0.7);"></i>
+                                    <h5 class="mt-3 mb-1" style="color: rgba(20, 40, 100, 0.85);">Sample Tracking</h5>
+                                    <span class="text-muted">Upload and edit sample data</span>
+                                </div>
+                            </a>
+                        </div>
+
+                        <div class="col">
+                            <a href="{% url "all_samples" %}" class="text-decoration-none" id="home-btn-samples-overview">
+                                <div class="card card-body h-100 home-nav-card d-flex flex-column align-items-center text-center p-4">
+                                    <i class="bi bi-table" style="font-size: 3rem; color: rgba(20, 40, 100, 0.7);"></i>
+                                    <h5 class="mt-3 mb-1" style="color: rgba(20, 40, 100, 0.85);">Samples Overview</h5>
+                                    <span class="text-muted">Browse and filter all samples</span>
+                                </div>
+                            </a>
+                        </div>
+
+                        <div class="col">
+                            <a href="{% url "faqs" %}" class="text-decoration-none" id="home-btn-faqs">
+                                <div class="card card-body h-100 home-nav-card d-flex flex-column align-items-center text-center p-4">
+                                    <i class="bi bi-question-circle" style="font-size: 3rem; color: rgba(20, 40, 100, 0.7);"></i>
+                                    <h5 class="mt-3 mb-1" style="color: rgba(20, 40, 100, 0.85);">FAQs</h5>
+                                    <span class="text-muted">Frequently asked questions</span>
+                                </div>
+                            </a>
+                        </div>
+
+                        <div class="col">
+                            <a href="{% url "dashboard" %}" class="text-decoration-none" id="home-btn-dashboard">
+                                <div class="card card-body h-100 home-nav-card d-flex flex-column align-items-center text-center p-4">
+                                    <i class="bi bi-clipboard-data" style="font-size: 3rem; color: rgba(20, 40, 100, 0.7);"></i>
+                                    <h5 class="mt-3 mb-1" style="color: rgba(20, 40, 100, 0.85);">Dashboard</h5>
+                                    <span class="text-muted">Interactive project dashboard</span>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
 
+        {# Changelog – always shown #}
         <div class="row mt-4">
             <div class="col-12">
                 <div class="container-homepage mh-100">
                     <div id="changelog">
                         {{ changelog | markdownify }}
-                    </div>     
+                    </div>
                 </div>
             </div>
         </div>
+
     </div>
-    
-</div>  
+
+</div>
 {% endblock content %}
 
 {% block body_scripts %}
+{% if project_resources_on %}
 <script>
    const INFO_ELEMENT = document.getElementById("homepage-infotext");
    const DEFAULT_INFOTEXT = INFO_ELEMENT
@@ -119,4 +213,5 @@
 
    window.onload = reset_infotext;
 </script>
+{% endif %}
 {% endblock body_scripts %}

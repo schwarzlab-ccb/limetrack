@@ -9,6 +9,7 @@ from django.http import (
 from typing import Any
 from ..config.project_resources import (PROJECT_RESOURCES, DEFAULT_INFOTEXT,
                                         MEETINGS)
+from ..config.general import PROJECT_RESOURCES_ON_HOME_PAGE
 
 
 class HomeView(LoginRequiredMixin, TemplateView):
@@ -16,6 +17,7 @@ class HomeView(LoginRequiredMixin, TemplateView):
             request: HttpRequest, *args: Any, **kwargs: Any) -> HttpResponse:
         template_name = "gui/home.html"
         context = {"project_resources": PROJECT_RESOURCES,
+                   "project_resources_on": PROJECT_RESOURCES_ON_HOME_PAGE,
                    "default_infotext": DEFAULT_INFOTEXT,
                    "meetings": MEETINGS}
 
