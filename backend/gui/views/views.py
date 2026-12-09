@@ -223,6 +223,7 @@ class SampleTrackingView(LoginRequiredMixin, TemplateView):
             "user": request.user.get_username(),
             "user_group": str(request.user.groups.first()).lower(),
         } | constant_context
+        print(context)
 
         return render(request, template_name, context=context)
 
@@ -278,7 +279,7 @@ class SampleTrackingView(LoginRequiredMixin, TemplateView):
                 "gui/sample_tracking.html",
                 context={
                     "jump_to": "form",
-                    "form": form} | constant_context 
+                    "form": form} | constant_context
             )
 
 

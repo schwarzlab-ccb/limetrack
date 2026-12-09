@@ -17,3 +17,10 @@ backend/gui/migrations
 # config
 config/
 models.py
+backend/gui/utils/validators.py
+
+# custom multi field form field config
+backend/gui/utils/custom_sample_code_fields.py
+backend/gui/templates/gui/custom_sample_info.html
+backend/gui/static/gui/custom_sample_code_construction.js
+backend/gui/static/gui/customSampleCodeString.js

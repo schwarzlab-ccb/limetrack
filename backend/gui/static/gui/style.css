@@ -393,7 +393,7 @@ select.form-control {
 }
 
 
-#saturn3_sample_code input{
+#saturn3_sample_code .input-group input{
     width: fit-content;
     max-width: 5em;
     height: 2em;

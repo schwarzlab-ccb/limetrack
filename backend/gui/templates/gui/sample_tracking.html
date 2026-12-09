@@ -129,7 +129,7 @@ Sample Tracking
                 </div>
                 {% else %}
                 {{field}}
-                {{field.help_text}}
+                {% comment %} {{field.help_text}} {% endcomment %}
                 {% endif %}
         </div>
 
@@ -199,7 +199,10 @@ Sample Tracking
 
 
 {% load static %}
-{{ custom_sample_code|json_script:"custom_sample_code_script" }}
+{{ sample_code_name|json_script:"sample_code_name_script" }}
+{{ custom_sample_field|json_script:"custom_sample_code_script" }}
+
+<script src="{% static 'gui/customSampleCodeString.js' %}"></script>
 <script src="{% static 'gui/formConfirmModal.js' %}"></script>
 <script src="{% static 'gui/sampleCodeDropdown.js' %}"> </script>
 <script>

@@ -1,6 +1,6 @@
-PROJECT_NAME = "SATURN3"
-SAMPLE_CODE_CUSTOM_FIELD = True
-SHOW_BANNER_FOOTER = True
-NAV_BAR_LOGO = "gui/img/SATURN3_Logo_RGB_Square_rect.png"
-SAMPLE_TRACKER_BRAND_NAME = "SATURN3 Sample Tracking Tool"
-SERVER_URL = "saturn3.uniklinik-freiburg.de"
+PROJECT_NAME = "Project X"
+SAMPLE_CODE_CUSTOM_FIELD = False
+SHOW_BANNER_FOOTER = False
+NAV_BAR_LOGO = "gui/img/LiMeTrackOfficialSquare.png"
+SAMPLE_TRACKER_BRAND_NAME = "LiMeTrack"
+SERVER_URL = "limetrack.your-domain.com"

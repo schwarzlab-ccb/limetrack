@@ -33,34 +33,25 @@ if (exampleModal) {
     const thead = document.createElement("thead");
     const tbody = document.createElement("tbody");
 
+    var custom_sample_code = JSON.parse(document.getElementById('custom_sample_code_script').textContent)
+    var sample_code_name = JSON.parse(document.getElementById('sample_code_name_script').textContent)
     var sample_code = "";
-    for (var pair of formData.entries()) {
+    
+    const pairs = Array.from(formData.entries());
+    for (i=0; i < pairs.length; i++){
+      pair = pairs[i]
       if (pair[0] != "csrfmiddlewaretoken") {
-        // custom SATURN3 Sample Code
-        // if you need a custom Sample Code Field you can handle how it is displayed
-        // in the confirmation modal here
-        if (JSON.parse(document.getElementById('custom_sample_code_script').textContent)
-            && pair[0].includes(document.getElementById('sample_code_name_script').textContent))
+        if (custom_sample_code && pair[0].includes(sample_code_name))
           {
-          if (pair[0].includes("saturn3_sample_code_")) {
-              sample_code = sample_code.concat(pair[1].toString());
-
-              if (
-                pair[0] != "saturn3_sample_code_3" &&
-                pair[0] != "saturn3_sample_code_6" &&
-                pair[0] != "saturn3_sample_code_7"
-              ) {
-                sample_code = sample_code.concat("-");
-              }
-
-              if ("saturn3_sample_code_7" != pair[0]) {
-                continue;
-              }
-              var name = "saturn3_sample_code";
-              var value = sample_code;
-            } 
+            sample_code = customSampleCodeString(sample_code, sample_code_name, pair)
+            if (i + 1 < pairs.length && pairs[i + 1][0].includes(sample_code_name)){
+              continue
+            }
+            var name = sample_code_name
+            var value = sample_code
           }
         else {
+          
           var name = pair[0];
           var value = pair[1];
         }

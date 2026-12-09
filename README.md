@@ -34,12 +34,15 @@ Florian Heyl, Jonas Gassenschmidt, Lukas Heine, Frederik Voigt, Jens Kleesiek, O
 
 > ⚠️ **Important:** This repository is not intended for production use without thorough review and possibly adaptation to your specific project requirements. See section Customizing LiMeTrack for Your Project for more information.
 
-### Prepare and adapt configs
+### Prepare files and adapt configs
+First thing to do after cloning the repo:
 ```bash
-cp backend/gui/_models.py backend/gui/models.py && cp -r backend/gui/_config backend/gui/config
-```
+bash init.sh
+``` 
+Now you can start the configuration.
 Configure at least backend/gui/config/general.py & backend/gui/config/project_resources.py according to the needs of your project.
-Check section "Customizing LiMeTrack for Your Project" for more detailed information.
+For most use cases it will probably suffice to declare a Sample Code Regex in `backend/gui/utils/validators.py` and adapt the Patient Identifier Validator.
+Otherwise check section "Customizing LiMeTrack for Your Project" for more detailed information, if you mean to use your own model or apply further adaptions.
 
 ### Local Development & Debugging
 
@@ -52,10 +55,10 @@ docker compose -f docker-compose-local.yml -f docker-compose-develop.yml up --re
 docker compose -f docker-compose.yml -f docker-compose-develop.yml up --remove-orphans
 ```
 
-Afterwards, create a first user for login:
+Afterwards, on first build, create a first user for login:
 
 ```
-docker exec -it limetrack-saturn3sample-django-1 sh
+docker exec -it {django-docker-container-name} sh
 
 # now, in the container:
 python manage.py createsuperuser
@@ -64,13 +67,13 @@ python manage.py createsuperuser
 
 ---
 
-## Customizing LiMeTrack for Your Project
+## Customizing LiMeTrack for Your Project., 
 
 To use LiMeTrack with your own data model, you’ll need to adjust several components before launching the application the first time.
 
 ### 1. Define Model Fields, Permissions, and Validators
 
-# Model
+### Model
 LiMeTrack is built on Django's ORM.
 We provide a slim "HistopathologicalSample" model intended to be used as a base model.
 You can define your custom data fields or even re-define the model entirely in `backend/gui/model.py`.
@@ -78,15 +81,15 @@ You can define your custom data fields or even re-define the model entirely in `
 At least make sure the variables SAMPLE_CODE_NAME & PATIENT_IDENTIFIER_NAME are set to the name of the 
 Python variable of your sample code ande your patient identifier name defined in `backend/gui/model.py`.
 
-# Validators
-Custom validators are to be added/modified in `backend/gui/utils/validators.py`
+### Validators
+Validators are to be added/modified in `backend/gui/utils/validators.py`
 
-# Sections
+### Sections
 In our reference use case, a single model is split into multiple *sections* 
 Configure these sections in `backend/gui/config/sections.py -> section_dict`. 
 If you don't require sections, declare one section having all the fields.
 
-# Permissions
+### Permissions
 User's "functional" permissions can be defined for the ability to:
 1. **Fill in** empty fields of specified sections
 2. **Edit** pre-filled fields of specified sections
@@ -96,11 +99,10 @@ User's "functional" permissions can be defined for the ability to:
 All permission logic is embedded within the model class itself.
 Go to the admin dashboard https://sample_tracker.your_domain:PORT/admin to assign functional & section permissions.
 
-# Example File
+### Example File
 Adapt example_sample.py in backend/gui/config/
 
 ### 2. Modify the Model Form
-
 The model is rendered as a single unified form in the frontend.
 The module `backend/gui/utils/model_to_form.py` transforms the model structure into the appropriate form layout and logic.
 
@@ -112,10 +114,28 @@ We display the full form to all users but restrict interaction based on permissi
 Adapt `backend/gui/config/sample_table_interface.py`
 You can configure extra column filters for the Sample Table amd customize group filters.
 
-### 4. Additional Information
+### 4. env file
+In env/ you can find development.env.
+For production adapt these environment variables.
+
+### 5. Additional Information
 Refer to inline code documentation throughout the project for further details.
 
+### 6. Advanced Customization
+For advanced customization (validators, custom sample code fields) check the sections below.
+
 ---
+
+### --- Custom Sample Code Multi Field ---
+In the current state of LiMeTrack's code base, it is discouraged to use the Multi Field.
+For using a custom sample code fields where you have a form field consisting of multiple fields
+and sample code validation refer to 
+`backend/gui/templates/gui/custom_sample_info.html` and
+`backend/gui/utils/custom_sample_code_fields.py`
+And toggle `SAMPLE_CODE_CUSTOM_FIELD = True`
+
+
+
 ### Detailed Information
 
 # --- SECTIONS AND PERMISSION MANAGEMENT ---
@@ -138,3 +158,4 @@ the sample's sections they're allowed to change.
 Data fields that are already filled with data can only
 be changed by users that have the
 "gui.change_histopathologicalsample" permission.
+

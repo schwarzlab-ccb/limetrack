@@ -1,11 +1,18 @@
 """
-This module contains the handling of the SATURN3 Sample Code field.
+This module contains the handling of an
+extensively customized Sample Code field.
+
+You only need touch this file if you have the need to display the
+sample code in the input form as multiple fields.
+For example multiple dropdown and input fields.
 
 The process of converting a field composed of
 multiple dropdown and number fields
 into a coherent string value in the database,
 and the other way round, is a bit complicated.
 The value_from_datadict & decompress functions take care of that.
+
+
 """
 
 from collections.abc import Sequence
@@ -16,6 +23,8 @@ from django.forms import Select, MultiWidget, TextInput, NumberInput
 from .validators import validate_alphanumeric
 from django.utils.datastructures import MultiValueDictKeyError
 import re
+from ..models import SAMPLE_CODE_NAME
+
 
 ENTITY = [
     ("S3M", "M"),
@@ -58,6 +67,8 @@ ANALYTE_TYPE = [
     ("H", "H"),
     ("N", "N"),
 ]
+
+NUMER_OF_COMPONENTS = 8
 
 
 class CustomSelect(Select):
@@ -210,7 +221,7 @@ class SampleCodeWidget(MultiWidget):
 
     def decompress(self, value: Any) -> Any | None:
         if (isinstance(value, str) and
-                value != "None-None-None-None-None-None-None-None"):
+                value != (NUMER_OF_COMPONENTS * "None-")[:-1]):
             splitted = re.split('-', value)
             res = []
             section: str
@@ -225,7 +236,7 @@ class SampleCodeWidget(MultiWidget):
                 else:
                     res.append(section)
             return res
-        return [None] * 8
+        return [None] * NUMER_OF_COMPONENTS
 
     def value_from_datadict(self,
                             data: dict[str, Any],
@@ -234,18 +245,12 @@ class SampleCodeWidget(MultiWidget):
         """
         Handles the data dict coming from a submitted form or from the database
         """
-        if "saturn3_sample_code" in data:
-            return self.decompress(data["saturn3_sample_code"])
+        if SAMPLE_CODE_NAME in data:
+            return self.decompress(data[SAMPLE_CODE_NAME])
         decompressed_list = []
         try:
-            decompressed_list.append(data["saturn3_sample_code_0"])
-            decompressed_list.append(data["saturn3_sample_code_1"])
-            decompressed_list.append(data["saturn3_sample_code_2"])
-            decompressed_list.append(data["saturn3_sample_code_3"])
-            decompressed_list.append(data["saturn3_sample_code_4"])
-            decompressed_list.append(data["saturn3_sample_code_5"])
-            decompressed_list.append(data["saturn3_sample_code_6"])
-            decompressed_list.append(data["saturn3_sample_code_7"])
+            for i in range(NUMER_OF_COMPONENTS):
+                decompressed_list.append(data[f"{SAMPLE_CODE_NAME}_{i}"])
         except MultiValueDictKeyError:
             return decompressed_list
         return decompressed_list

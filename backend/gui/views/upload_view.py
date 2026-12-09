@@ -16,13 +16,13 @@ from django.http import (
     HttpResponse,
 )
 from ..utils.permission_manager import get_all_permitted_fields
-from ..utils.fields import SampleCodeField
+from ..utils.custom_sample_code_fields import SampleCodeField
 from ..utils.field_name_translator import field_to_verbose
 from ..config.general import PROJECT_NAME
 from typing import Any
 from ..utils.validators import (
-    check_sat3_sample_code_with_none_analyte,
-    check_sat3_sample_code,
+    check_custom_sample_code_alternative,
+    check_custom_sample_code,
 )
 from ..models import HistopathologicalSample, SAMPLE_CODE_NAME
 from .views import (
@@ -173,10 +173,10 @@ class UploadView(LoginRequiredMixin, TemplateView):
                 # can only handle sample codes in the correct format
                 if field_name == SAMPLE_CODE_NAME and isinstance(FlexibleSampleForm.base_fields[SAMPLE_CODE_NAME], SampleCodeField):
                     try:
-                        check_sat3_sample_code(value)
+                        check_custom_sample_code(value)
                     except ValidationError:
                         try:
-                            check_sat3_sample_code_with_none_analyte(value)
+                            check_custom_sample_code_alternative(value)
                         except ValidationError:
                             messages.error(request,
                                            "File upload failed!",

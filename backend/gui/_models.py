@@ -37,7 +37,7 @@ class HistopathologicalSample(models.Model):
     name of your sample code and patient identifier variable.
     2) Adapt example_sample.py, model_choices.py, sample_table_interface.py
     & sections.py in backend/gui/config/
-    3) 
+    3)
 
     --- APPLY YOUR OWN MODEL ---
     If you intend to use your own model and create a new class
@@ -78,7 +78,7 @@ class HistopathologicalSample(models.Model):
 
     saturn3_sample_code = models.CharField(
         max_length=CHARFIELD_MAXLEN,
-        validators=[validators.check_sat3_sample_code],
+        validators=[validators.check_custom_sample_code],
         verbose_name="SATURN3 Sample Code",
         help_text="S3 + Entity - "
                   "Patient Identifier - "

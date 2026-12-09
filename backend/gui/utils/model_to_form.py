@@ -10,7 +10,7 @@ from django import forms
 from ..config.sections import hidden_sections
 from ..config.general import SAMPLE_CODE_CUSTOM_FIELD
 from ..models import SAMPLE_CODE_NAME, HistopathologicalSample
-from ..utils.fields import SampleCodeField, SampleCodeWidget
+from .custom_sample_code_fields import SampleCodeField, SampleCodeWidget
 
 
 def fill_form_collections(all_fields: list[Field],
