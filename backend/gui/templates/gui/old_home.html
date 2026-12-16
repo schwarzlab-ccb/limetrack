@@ -1,0 +1,122 @@
+{% extends './base.html' %}
+{% load static %}
+{% load markdownify %}
+{% block title %}
+  Home
+{% endblock title %}
+
+{% block content %}
+<div class="containerino">    
+    
+    <div class="container">
+        <div class="row mt-4">
+            <div class="col-7">
+                <div class="h-100 container-homepage" data-default-infotext="{{ default_infotext }}">
+                    <div>
+                        <h2>Project Resources</h2>
+                        <hr>
+                    </div>
+                    <div class="flex-row pb-4">
+                        {% for item in project_resources %}
+                        <a id="{{ item.id }}" title="{{ item.title }}" href="{{ item.url }}"
+                            type="button" data-mdb-button-init data-mdb-ripple-init
+                            class="btn btn-primary btn-square-md mt-1"
+                            data-infotext="{{ item.infotext }}"
+                            onmouseover="show_infotext(this);" onmouseout="reset_infotext()">
+                            {% if item.image %}
+                            <img class="img-fluid" src="{% static item.image %}"
+                                    style="width: {{ item.image_width|default:'80%' }};"
+                                    alt="{{ item.title }} Logo">
+                            {% else %}
+                            <i class="bi {{ item.icon }}" style="font-size: 180%;"></i>
+                            {% endif %}
+                        </a>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+            <div class="col-5">
+                <div class="ml-2 h-100 container-homepage">
+                    <h2>Info</h2>
+                    <hr>
+                    <p id="homepage-infotext" data-default-infotext="{{ default_infotext }}"></p>
+                </div>
+            </div>
+        </div>
+
+        <div class="row mt-4">
+            <div class="col-12">
+                <div class="container-homepage mh-100">
+                    <h2>Meetings</h2>
+                    <hr>
+                    <table class="table">
+                        <thead class="thead-dark">
+                            <tr>
+                                <th><span style="white-space: nowrap;">Meeting Links</span>
+                                </th>
+                                <th>Date</th>
+                                <th>Protocols</th>
+                                <th>Organizer</th>
+                                <th>Target Group</th>
+                            </tr>
+                        </thead>
+                            <tbody>
+                                {% for row in meetings %}
+                                <tr>
+                                    <td>
+                                        {% if row.meeting_link %}
+                                        <a href="{{ row.meeting_link }}">{{ row.meeting_link_display }}</a>
+                                        {% else %}
+                                        {{ row.meeting_link_display }}
+                                        {% endif %}
+                                    </td>
+                                    <td>{{ row.date }}</td>
+                                    <td>
+                                        {% if row.protocol_link %}
+                                        <a href="{{ row.protocol_link }}">{{ row.protocol }}</a>
+                                        {% else %}
+                                        {{ row.protocol }}
+                                        {% endif %}
+                                    </td>
+                                    <td><a href="{{ row.organizer_mail }}">{{ row.organizer_name }}</a></td>
+                                    <td>{{ row.target_group }}</td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                      </table> 
+                </div>
+            </div>
+        </div>
+
+        <div class="row mt-4">
+            <div class="col-12">
+                <div class="container-homepage mh-100">
+                    <div id="changelog">
+                        {{ changelog | markdownify }}
+                    </div>     
+                </div>
+            </div>
+        </div>
+    </div>
+    
+</div>  
+{% endblock content %}
+
+{% block body_scripts %}
+<script>
+   const INFO_ELEMENT = document.getElementById("homepage-infotext");
+   const DEFAULT_INFOTEXT = INFO_ELEMENT
+       .closest("[data-default-infotext]")
+       .dataset.defaultInfotext;
+
+   function show_infotext(element) {
+       INFO_ELEMENT.textContent = element.dataset.infotext || DEFAULT_INFOTEXT;
+   }
+
+   function reset_infotext() {
+       INFO_ELEMENT.textContent = DEFAULT_INFOTEXT;
+   }
+
+   window.onload = reset_infotext;
+</script>
+{% endblock body_scripts %}
