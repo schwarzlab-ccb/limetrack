@@ -10,13 +10,12 @@ logs/
 .vscode/
 production.env
 backend/static/
+!backend/gui/static/gui/img
 .pytest_cache
 backend/gui/migrations
 
-backend/gui/static/gui/img
-
 # config
-config/
+backend/gui/config/
 models.py
 backend/gui/utils/validators.py
 

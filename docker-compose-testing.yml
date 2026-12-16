@@ -7,6 +7,8 @@ services:
     ports:
       - "127.0.0.1:8081:8080"
       - "3000"
+    environment:
+      TEST_MODE: true
     tty: true
     depends_on:
       db:

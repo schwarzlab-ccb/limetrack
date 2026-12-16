@@ -14,6 +14,8 @@ Including another URLconf
     1. Import the include() function: from django.urls import include, path
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
+from django.conf.urls import include
+from django.urls import re_path
 from backend.gui.views.upload_users_bulk import UsersBulkView
 from backend.gui.views.dashboard_view import DashboardView
 from backend.gui.views.samples_view import (
@@ -40,6 +42,7 @@ from backend.gui.views.views import (
 )
 from django.contrib import admin
 from django.urls import path, include
+import os
 
 urlpatterns = [
     path("", HomeView.as_view(), name="home"),
@@ -100,3 +103,6 @@ urlpatterns = [
              extra_context={'user': None}),
          name="password_reset_complete")
 ]
+
+if os.getenv("TEST_MODE", False):
+    urlpatterns = [re_path(r"^test/", include(urlpatterns))]
