@@ -5,7 +5,8 @@ DEFAULT_INFOTEXT = (
        "around sample collection."
    )
 
-# Project resources are a collection of URLs provided on the home page
+# Project resources & meetings are collections of
+# URLs provided on the home page
 # Define them here
 PROJECT_RESOURCES = [
        {

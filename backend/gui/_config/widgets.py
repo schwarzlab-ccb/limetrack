@@ -2,7 +2,9 @@ from django import forms
 
 # widgets with additional features
 # include tooltips into widgets
-# IMPORTANT: string keys need to correspond to model fields
+#
+# IMPORTANT: string keys of dict
+# need to correspond to model fields
 custom_widgets = {
 
             "patient_identifier": forms.TextInput(

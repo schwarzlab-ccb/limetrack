@@ -41,8 +41,12 @@ bash init.sh
 ``` 
 Now you can start the configuration.
 Configure at least backend/gui/config/general.py & backend/gui/config/project_resources.py according to the needs of your project.
+Also check env/development.env for relevant environment variables.
 For most use cases it will probably suffice to declare a Sample Code Regex in `backend/gui/utils/validators.py` and adapt the Patient Identifier Validator.
 Otherwise check section "Customizing LiMeTrack for Your Project" for more detailed information, if you mean to use your own model or apply further adaptions.
+
+## Run LiMeTrack
+> Before running docker compose, make sure you have finished configuration.
 
 ### Local Development & Debugging
 
@@ -51,7 +55,7 @@ docker compose -f docker-compose-local.yml -f docker-compose-develop.yml up --re
 ```
 
 ### Production
-Create a env file env/production.env
+Create a env file env/production.env and configure the variables for your production environment.
 ```bash
 docker compose -f docker-compose.yml -f docker-compose-develop.yml up --remove-orphans
 ```

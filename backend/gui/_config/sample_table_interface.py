@@ -1,3 +1,10 @@
+# dont show these fields in the sample table
+exclude_from_ui = ["id", "created"]
+
+
+# Here you can see some examples of what could make sense
+# for expanding the sample table column filtering
+
 # Lists of model fields for the column filters that are not filtering model
 # sections but custom views of the table.
 column_filters_no_group = {
@@ -28,5 +35,3 @@ column_filters_verbose_names = {
 group_filter_extra_fields = {
     "omicspath": ["localisation"]
 }
-
-exclude_from_ui = ["id", "created"]

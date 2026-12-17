@@ -240,6 +240,12 @@ Sample Tracking
     if (JSON.parse(document.getElementById('custom_sample_code_script').textContent)){
       var x = document.getElementById("id_saturn3_sample_code_1");
       x.setAttribute("value", val);}
+  
+    else {
+    var x = document.getElementById(
+      "id_".concat(JSON.parse(document.getElementById('sample_code_name_script').textContent)));
+    x.setAttribute("value", val);
+    }
   }
 </script>
 

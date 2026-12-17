@@ -1,6 +1,7 @@
 # sample for csv/excel template download
 # update when model is updated
 # This example is a mock sample for the LiMeTrack Slim model
+
 example_sample = [
     # recruiter
     "München", "BSP12", "f", "2021-02-10", "S3C-BSP12-0-M1-V-R1",

@@ -2,7 +2,7 @@
 # this docker compose yml is for github actions
 
 services:
-  saturn3sample-django:
+  sampletracker:
     restart: unless-stopped
     build: .
     ports:

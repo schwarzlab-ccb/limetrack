@@ -44,7 +44,10 @@ class Settings(BaseSettings):
     DJANGO_DEBUG: bool
     CSFR_COOKIE_SECURE: bool
     SESSION_COOKIE_SECURE: bool
-    EMAIL_BASE_URL: str
+    BASE_URL: str
+    EMAIL_HOST: str
+    EMAIL_HOST_USER: str
+    EMAIL_SUBJECT_PREFIX: str
     MAPPLOT_TOKEN: Optional[str] = None
 
 
@@ -61,15 +64,13 @@ DEBUG = SETTINGS.DJANGO_DEBUG
 
 ALLOWED_HOSTS = [
     "0.0.0.0",
-    "saturn3sample-django",
+    "sampletracker",
     "localhost",
-    "ibsm-saturn3.uniklinik-freiburg.de",
-    "saturn3.uniklinik-freiburg.de"
+    SETTINGS.BASE_URL.split("//")[1]
 ]
 CSRF_TRUSTED_ORIGINS = [
     "http://0.0.0.0",
-    "https://ibsm-saturn3.uniklinik-freiburg.de",
-    "https://saturn3.uniklinik-freiburg.de",
+    SETTINGS.BASE_URL
 ]
 
 CSRF_COOKIE_SECURE = SETTINGS.CSFR_COOKIE_SECURE
@@ -108,7 +109,7 @@ MIDDLEWARE = [
     "django.contrib.auth.middleware.AuthenticationMiddleware",
     "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
-    
+
     # dash
     'django_plotly_dash.middleware.BaseMiddleware',
     'django_plotly_dash.middleware.ExternalRedirectionMiddleware',
@@ -224,12 +225,12 @@ LOGGING = {
 
 # Mail server settings
 
-EMAIL_HOST = "smtp.uniklinik-freiburg.de"
-EMAIL_HOST_USER = "saturn3@uniklinik-freiburg.de"
+EMAIL_HOST = SETTINGS.EMAIL_HOST
+EMAIL_HOST_USER = SETTINGS.EMAIL_HOST_USER
 EMAIL_ACCOUNT_CREATION_PATH = "reset"
-EMAIL_BASE_URL = SETTINGS.EMAIL_BASE_URL
+EMAIL_BASE_URL = SETTINGS.BASE_URL
 EMAIL_PORT = 25
-EMAIL_SUBJECT_PREFIX = "[SATURN3 SAMPLE TRACKING] "
+EMAIL_SUBJECT_PREFIX = SETTINGS.EMAIL_SUBJECT_PREFIX
 MARKDOWNIFY = {
     "default": {
         "WHITELIST_TAGS": [
