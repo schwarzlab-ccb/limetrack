@@ -1,7 +1,13 @@
 # Sample data fields
 # Keys: Displayed Name
 # values: Django model field name
-SAMPLE_DATA_FIELDS = {
+SAMPLES_PER_ENTITY_FILTER_FIELDS_BASIC = {
+    "Recruiting Site": "recruiting_site",
+    "Sex": "sex",
+    "Localisation": "localisation"
+}
+
+SAMPLES_PER_ENTITY_FILTER_FIELDS = {
     "Recruiting Site": "recruiting_site",
     "Sex": "sex",
     "Spl Status": "spl_status",

@@ -120,12 +120,10 @@ In env/ you can find development.env.
 For production adapt these environment variables.
 
 ### 5. Additional Information
-Refer to inline code documentation throughout the project for further details.
+Refer to inline code documentation throughout the project for further details on specific configs.
 
 ### 6. Advanced Customization
-For advanced customization (validators, custom sample code fields) check the sections below.
-
----
+For advanced customization (dashboard, custom sample code fields) check the sections below.
 
 ### --- Custom Sample Code Multi Field ---
 In the current state of LiMeTrack's code base, it is discouraged to use the Multi Field.
@@ -135,13 +133,18 @@ and sample code validation refer to
 `backend/gui/utils/custom_sample_code_fields.py`
 And toggle `SAMPLE_CODE_CUSTOM_FIELD = True`
 
+### --- Dashboard ----
+We integrated Dash into our django framework utilizing django-plotly-dash https://pypi.org/project/django-plotly-dash/
+In case you need more plots than the basic ones we provide here, toggle basic="False" in dash_app/config/config.toml and edit dash_app/ according to your needs.
 
+---
 
-### Detailed Information
+# Detailed Information
 
-# --- SECTIONS AND PERMISSION MANAGEMENT ---
+## SECTIONS AND PERMISSION MANAGEMENT
 In LiMeTrack the django model is split into 'sections' (e.g., Recruiter, Single Cell Lab ...) 
 which users can access only if they have the respective permissions.
+E.g "gui.recruiter_fields", in admin dashboard: "Recruiter fields permission"
 For the forms in the front-end this means, that form fields
 a user has no permissions to edit are greyed out and disabled.
 In the back-end, data input is handled in a similar way.
@@ -160,3 +163,4 @@ Data fields that are already filled with data can only
 be changed by users that have the
 "gui.change_histopathologicalsample" permission.
 
+Deletion is only possible for users having the gui.delete_histopathologicalsample permission.

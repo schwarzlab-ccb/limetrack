@@ -131,7 +131,7 @@ def register_callbacks(app):
             & (df.tissue_type.isin(state.get_filter("tissue-types").selected))
         ]
 
-        cards =  [
+        cards = [
             make_card(
                 "Patients", df_filtered.patient_identifier.nunique()
             ),

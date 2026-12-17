@@ -4,14 +4,9 @@ from dash import Output, Input, State, no_update
 from dash_app.app.utils.state_management import AppState
 import dash_bootstrap_components as dbc
 from dash_app.app import CONFIG
-
-entity_data_fields = {
-    "Recruiting Site": "recruiting_site",
-    "Sex": "sex",
-    "Spl Status": "spl_status",
-    "Sclab Status": "sclab_status",
-    "Localisation": "localisation"
-}
+from dash_app.config.data_field_selection import (
+    SAMPLES_PER_ENTITY_FILTER_FIELDS,
+    SAMPLES_PER_ENTITY_FILTER_FIELDS_BASIC)
 
 
 def register_filters_and_data_sets(state: AppState):
@@ -22,6 +17,7 @@ def register_filters_and_data_sets(state: AppState):
     df_first_diagnosis_date = redcap_connector.get_first_diagnosis_date()
     df_timepoints = database.get_patient_timepoint_data()
 
+    # Samples Tab
     state.add_filter(
         "entities",
         df_timepoints.entity.unique().tolist(),
@@ -34,11 +30,12 @@ def register_filters_and_data_sets(state: AppState):
     )
     state.add_filter(
         "entities-columns",
-        list(entity_data_fields.keys()),
-        [list(entity_data_fields.keys())[0],],
-        entity_data_fields
+        list(SAMPLES_PER_ENTITY_FILTER_FIELDS.keys()),
+        [list(SAMPLES_PER_ENTITY_FILTER_FIELDS.keys())[0],],
+        SAMPLES_PER_ENTITY_FILTER_FIELDS
     )
 
+    # Patient Tab
     patient_list_sample_tracker = df_timepoints.patient_identifier.unique().tolist()
     patient_list_redcap = df_base_redcap.pid.unique().tolist() if not df_base_redcap.empty else []
     patient_list = list(set(patient_list_redcap + patient_list_sample_tracker))
@@ -64,6 +61,8 @@ def register_filters_and_data_sets(state: AppState):
             "Tissue Type": "tissue_type"
         }
     )
+
+    # Clinical Tab
     state.add_filter(
         "clinical-patients",
         df_base_redcap.pid.unique().tolist(),
@@ -89,7 +88,23 @@ def register_filters_and_data_sets(state: AppState):
 def register_basic_filters_and_data_sets(state: AppState):
     df_basic = database.get_basic_data()
     state.add_dataset("basic", df_basic)
-    
+    state.add_filter(
+        "entities",
+        df_basic.entity.unique().tolist(),
+        df_basic.entity.unique().tolist(),
+    )
+    state.add_filter(
+        "tissue-types",
+        df_basic.tissue_type.unique().tolist(),
+        df_basic.tissue_type.unique().tolist(),
+    )
+    state.add_filter(
+        "entities-columns",
+        list(SAMPLES_PER_ENTITY_FILTER_FIELDS_BASIC.keys()),
+        [list(SAMPLES_PER_ENTITY_FILTER_FIELDS_BASIC.keys())[0],],
+        SAMPLES_PER_ENTITY_FILTER_FIELDS_BASIC
+    )
+
     return state.state
 
 
@@ -184,11 +199,9 @@ def register_callbacks(app):
                 layout = patient.layout
 
             case "sample-tracker-tab":
-                print("Not ehre")
                 layout = samples.layout
 
             case _:
-                print("We here")
                 layout = basic.layout
 
         return layout, (render_trigger or 0) + 1

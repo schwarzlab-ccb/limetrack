@@ -95,7 +95,14 @@ def get_basic_data() -> pd.DataFrame:
         BasicSample.id,
         BasicSample.patient_identifier,
         BasicSample.recruiting_site,
+        # TODO: change this
         BasicSample.saturn3_sample_code,
+        case(
+            (BasicSample.saturn3_sample_code.regexp_match(r"^S3C"), "CRC"),
+            (BasicSample.saturn3_sample_code.regexp_match(r"^S3M"), "BC"),
+            (BasicSample.saturn3_sample_code.regexp_match(r"^S3P"), "PDAC"),
+            else_="Other"
+        ).label("entity"),
         BasicSample.sex,
         BasicSample.died,
         BasicSample.sampling_date,
