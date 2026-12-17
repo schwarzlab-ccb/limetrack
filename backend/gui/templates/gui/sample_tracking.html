@@ -35,8 +35,13 @@ Sample Tracking
           Download
         </button>
         <ul class="dropdown-menu">
-          <li><a id="download-dropdown-button-CSV" class="dropdown-item" href="/csv_template_csv"> Download as CSV (.csv) </a></li>
-          <li><a id="download-dropdown-button-EXCEL" class="dropdown-item" href="/csv_template_excel"> Download for Excel (.xlsx) </a></li>
+          {% if test_mode %}
+            <li><a id="download-dropdown-button-CSV" class="dropdown-item" href="/test/csv_template_csv"> Download as CSV (.csv) </a></li>
+            <li><a id="download-dropdown-button-EXCEL" class="dropdown-item" href="/test/csv_template_excel"> Download for Excel (.xlsx) </a></li>
+          {% else %}
+            <li><a id="download-dropdown-button-CSV" class="dropdown-item" href="/csv_template_csv"> Download as CSV (.csv) </a></li>
+            <li><a id="download-dropdown-button-EXCEL" class="dropdown-item" href="/csv_template_excel"> Download for Excel (.xlsx) </a></li>
+          {% endif %}
         </ul>
       </div>
       {% if messages %}

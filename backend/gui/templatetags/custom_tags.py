@@ -2,6 +2,7 @@ from django import template
 from ..config.general import (SHOW_BANNER_FOOTER,
                               NAV_BAR_LOGO,
                               SAMPLE_TRACKER_BRAND_NAME)
+import os
 
 register = template.Library()
 
@@ -19,3 +20,8 @@ def logo():
 @register.simple_tag
 def branding():
     return SAMPLE_TRACKER_BRAND_NAME
+
+
+@register.simple_tag
+def test_mode():
+    return os.getenv("TEST_MODE", False)

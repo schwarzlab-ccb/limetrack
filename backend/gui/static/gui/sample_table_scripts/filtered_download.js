@@ -76,8 +76,10 @@ function download(filename, type, text) {
 }
 
 function downloadWithFilter(type, input_data) {
+  var test_mode = JSON.parse(document.getElementById('test_mode').textContent)
   const json_data = table_to_json("sampleTable");
-
+  console.log(test_mode)
+  var url = test_mode ? `/test/filtered_download/?type=${type}` : `/filtered_download/?type=${type}`
   let request = $.ajax({
     type: "POST",
     url: `/filtered_download/?type=${type}`,
