@@ -51,6 +51,7 @@ docker compose -f docker-compose-local.yml -f docker-compose-develop.yml up --re
 ```
 
 ### Production
+Create a env file env/production.env
 ```bash
 docker compose -f docker-compose.yml -f docker-compose-develop.yml up --remove-orphans
 ```
@@ -67,7 +68,7 @@ python manage.py createsuperuser
 
 ---
 
-## Customizing LiMeTrack for Your Project., 
+## Customizing LiMeTrack for Your Project 
 
 To use LiMeTrack with your own data model, you’ll need to adjust several components before launching the application the first time.
 
