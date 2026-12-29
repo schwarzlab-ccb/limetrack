@@ -1,4 +1,4 @@
-from general import PROJECT_NAME
+from .general import PROJECT_NAME
 
 DEFAULT_INFOTEXT = (
        "This is the LiMeTrack homepage. This platform is used for data integration, as well "
@@ -24,13 +24,13 @@ PROJECT_RESOURCES = [
        {
            "id": "redcap",
            "title": "RedCap",
-           "url": "https://zks-redcap.domain.de/",
+           "url": "https://project-redcap.org/",
            "image": "gui/img/redcap_logo_small.png",
-           "infotext": "Platform to collect clinical metadata of patients and samples. Hosted by University Hospital Freiburg.",
+           "infotext": "Platform to collect clinical metadata of patients and samples.",
        },
        {
-           "id": "bioinfo",
-           "title": "Bioinfo Analyses Docs",
+           "id": "Google Docs Resources",
+           "title": "Analyses Docs",
            "url": "https://docs.google.com/",
            "icon": "bi-file-earmark-spreadsheet",
            "infotext": "Google Docs for documentation of ongoing data analyses.",
@@ -42,7 +42,7 @@ MEETINGS = [
            "meeting_link_display": "Meeting",
            "meeting_link": "https://us06web.zoom.us/",
            "date": "Every second Thursday of a month, 4-5 PM",
-           "protocol": "Keyways",
+           "protocol": "Protocol Y",
            "protocol_link": "https://intranet.company.com/",
            "organizer_name": "Person Personson",
            "organizer_mail": "mailto:p.personson@site.com",
