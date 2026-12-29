@@ -209,7 +209,9 @@ Sample Tracking
 
 <script src="{% static 'gui/customSampleCodeString.js' %}"></script>
 <script src="{% static 'gui/formConfirmModal.js' %}"></script>
-<script src="{% static 'gui/sampleCodeDropdown.js' %}"> </script>
+{% if custom_sample_field  %}
+  <script src="{% static 'gui/sampleCodeDropdown.js' %}"> </script>
+{% endif %}
 <script>
   function confirmSubmission(){
     const form = document.getElementById('start-of-form');
@@ -244,7 +246,8 @@ Sample Tracking
     else {
     var x = document.getElementById(
       "id_".concat(JSON.parse(document.getElementById('sample_code_name_script').textContent)));
-    x.setAttribute("value", val);
+      autoFillValue = val.concat("-")
+      x.setAttribute("value", autoFillValue);
     }
   }
 </script>
