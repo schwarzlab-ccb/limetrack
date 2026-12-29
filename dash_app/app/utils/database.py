@@ -32,7 +32,8 @@ class BasicSample(BasicBase):
     id: Mapped[int] = mapped_column(primary_key=True)
     recruiting_site: Mapped[str]
     patient_identifier: Mapped[str]
-    saturn3_sample_code: Mapped[str]
+    sample_code: Mapped[str]
+    entity: Mapped[str]
     tissue_type: Mapped[str]
     sex: Mapped[str]
     died: Mapped[str]
@@ -54,6 +55,7 @@ def get_data(stmt: Select) -> pd.DataFrame:
     df = pd.DataFrame(results, columns=fields)
 
     return df
+
 
 def get_patient_timepoint_data() -> pd.DataFrame:
     stmt = select(
@@ -95,14 +97,8 @@ def get_basic_data() -> pd.DataFrame:
         BasicSample.id,
         BasicSample.patient_identifier,
         BasicSample.recruiting_site,
-        # TODO: change this
-        BasicSample.saturn3_sample_code,
-        case(
-            (BasicSample.saturn3_sample_code.regexp_match(r"^S3C"), "CRC"),
-            (BasicSample.saturn3_sample_code.regexp_match(r"^S3M"), "BC"),
-            (BasicSample.saturn3_sample_code.regexp_match(r"^S3P"), "PDAC"),
-            else_="Other"
-        ).label("entity"),
+        BasicSample.sample_code,
+        BasicSample.entity,
         BasicSample.sex,
         BasicSample.died,
         BasicSample.sampling_date,

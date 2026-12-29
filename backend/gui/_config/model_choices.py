@@ -24,6 +24,12 @@ LOCALISATION_CHOICE = [
     ("Visceral fat", "Visceral fat"),
 ]
 
+ENTITIES = [
+    ("PDAC", "PDAC"),
+    ("CRC", "CRC"),
+    ("BC", "BC"),
+]
+
 SITE_CHOICES = [
     ("Augsburg", "Augsburg"),
     ("Essen", "Essen"),
@@ -75,7 +81,7 @@ SCLAB_STATUS_CHOICES = [
     ("sequencing failed", "sequencing failed"),
 ]
 
-SPL_STATUS_CHOICES = [
+NGS_STATUS_CHOICES = [
     ("successful DNA", "successful DNA"),
     ("successful RNA", "successful RNA"),
     ("successful DNA/RNA", "successful DNA/RNA"),
@@ -85,13 +91,14 @@ SPL_STATUS_CHOICES = [
     ("sequencing failed", "sequencing failed"),
 ]
 
-SPL_SEQUENCING_TYPES = [
+NGS_ANALYSIS_TYPES = [
     ("Panel", "Panel"),
     ("SNParray", "SNParray"),
     ("WES", "WES"),
     ("WES/RNA", "WES/RNA"),
     ("WGS", "WGS"),
     ("WGS/RNA", "WGS/RNA"),
+    ("scMultiome", "scMultiome"),
 ]
 
 SCLAB_SEQUENCING_TYPES = [

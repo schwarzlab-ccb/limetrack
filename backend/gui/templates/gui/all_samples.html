@@ -92,7 +92,11 @@ Samples Overview
                 <th hidden class="bg-light">{{ key }}</th>
                 {% else %}
                 <th name="{{key}}" class="bg-light"> {{ key }}
-                    <button id="button for {{ key }}" class="btn btn-outline-dark btn-sm bg-light dropdown-toggle" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false"></button>
+                  <button id="button for {{ key }}"
+                    class="btn btn-outline-dark btn-sm bg-light dropdown-toggle"
+                    data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false"
+                    data-column="{{ key }}"
+                    onclick="generateColumnValues(this.dataset.column)"></button>
                   <form id="column form for {{key}}" action={% url "all_samples" %} method="get">
                     <ul id="dropdown for {{ key }}" class="dropdown-menu" style="max-height: 20vh; overflow-y: auto; position: absolute; z-index:10">
                     </ul>

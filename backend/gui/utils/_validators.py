@@ -14,7 +14,7 @@ from datetime import datetime
 
 
 SAMPLE_CODE_REGEX = \
-    "^S3[MCP]-[a-zA-Z0-9]{5}-\\d+-[BTMXLNCFR]\\d+-[SVFPYOC]-[DRCWYTMLGHN]\\d+$"
+    "^[a-zA-Z0-9]{5}-[a-zA-Z0-9]{5}$"
 
 
 def check_custom_sample_code(string):

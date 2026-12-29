@@ -25,7 +25,7 @@ daphne==4.2.2
 dash==4.4.0
 dash-bootstrap-components==2.0.4
 dash_ag_grid==35.2.0
-Django==5.2.19
+Django==5.2.20
 django-appconf==1.0.6
 django-bootstrap4==26.1
 django-compressor==4.4
@@ -111,7 +111,7 @@ txaio==26.6.1
 typing-inspection==0.4.2
 typing_extensions==4.14.1
 tzdata==2023.3
-ujson==5.13.0
+ujson==6.0.0
 urllib3==2.8.0
 webdriver-manager==4.0.1
 webencodings==0.5.1

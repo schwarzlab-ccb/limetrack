@@ -135,8 +135,9 @@ class AllSamplesView(LoginRequiredMixin, TemplateView):
                 )
             filters = filtered_form
 
-        column_names.remove(field_to_verbose[SAMPLE_CODE_NAME])
-        column_names.insert(1, field_to_verbose[SAMPLE_CODE_NAME])
+        if field_to_verbose[SAMPLE_CODE_NAME] in column_names:
+            column_names.remove(field_to_verbose[SAMPLE_CODE_NAME])
+            column_names.insert(1, field_to_verbose[SAMPLE_CODE_NAME])
 
         context = {
             "num_samples": num_samples,

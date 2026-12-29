@@ -7,31 +7,33 @@ exclude_from_ui = ["id", "created"]
 
 # Lists of model fields for the column filters that are not filtering model
 # sections but custom views of the table.
-column_filters_no_group = {
-    "scmultiome": ["sclab_pool",
-                   "s3_bucket_status",
-                   "scrna_r1", "scrna_r2",
-                   "scatac_r1", "scatac_r2",
-                   "scatac_i2"],
+# these are just examples of specific possible filters
 
-    "wgs": ["wgs_r1", "wgs_r2",
-            "wgs_bam", "wgs_vcf", "wgs_ref"],
+column_filters_no_group = {}
+# EXAMPLE:
+# column_filters_no_group = {
+#     "dates_only": ["died",
+#                    "sampling_date",
+#                    "ngs_received", "ngs_sequencing_started"],
 
-    "variantcalling": ["wgs_r1", "wgs_r2",
-                       "wgs_bam", "wgs_ref"]
-}
+#     "notes": ["note", "comment_tumor_cell_content",
+#               "comment_ngs"],
+# }
 
 # display names for custom column filters
-column_filters_verbose_names = {
-    "scmultiome": "ScMultiome",
-    "wgs": "WGS",
-    "variantcalling": "Variant Calling"
-}
+column_filters_verbose_names = {}
+# EXAMPLE:
+# column_filters_verbose_names = {
+#     "dates_only": "Dates Only",
+#     "notes": "Notes",
+# }
 
 
 # Custom group filters
 # If groups want to have fields displayed in the table,
 # that don't belong to this group these fields can be added here.
-group_filter_extra_fields = {
-    "omicspath": ["localisation"]
-}
+group_filter_extra_fields = {}
+# EXAMPLE:
+# group_filter_extra_fields = {
+#     "data": ["localisation"]
+# }

@@ -51,7 +51,7 @@ function filterTable() {
   // highlight column headers with active filter
   for (i = 1; i < ths.length; i++) {
     button = ths[i].getElementsByTagName("button").item(0)
-    if (indexes.includes(i) && activeFilters.get(i).length > 0){
+    if (indexes.includes(i) && activeFilters.has(i) && activeFilters.get(i).length > 0){
       ths[i].classList.replace("bg-light", "bg-dark-subtle")
       button.classList.replace("bg-light", "bg-dark-subtle")
     }

@@ -1,9 +1,13 @@
-function generateColumnValues() {
+function generateColumnValues(key) {
+  
   const tableHead = document.querySelector("#head-row")
+  
   let columnDropdownButtons = tableHead.querySelectorAll('button[id*="button for"]')
-  columnDropdownButtons.forEach(function(elem, index) {
-        getColumnValues(elem.id, index);
-    });
+    columnDropdownButtons.forEach(function(elem, index) {
+          if (elem.id === "button for ".concat(key)) 
+          getColumnValues(elem.id, index);
+      });
+  
 }
 
 
@@ -19,7 +23,8 @@ function getColumnValues(id, index) {
   const columnSet = new Set();
   for (let i = 0; i < numberOfRows; i++) {
     var value = allRows[i].children[columnNumber];
-    if (value !== undefined && value.tagName === "TD") {
+    
+    if (value !== undefined && value.tagName === "TD" && value.parentElement.style.display != "none") {
       const content = value.innerHTML;
       columnSet.add(content);
     }

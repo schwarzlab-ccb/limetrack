@@ -40,9 +40,10 @@ First thing to do after cloning the repo:
 bash init.sh
 ``` 
 Now you can start the configuration.
-Configure at least backend/gui/config/general.py & backend/gui/config/project_resources.py according to the needs of your project.
+Configure at least backend/gui/config/general.py according to the needs of your project.
 Also check env/development.env for relevant environment variables.
-For most use cases it will probably suffice to declare a Sample Code Regex in `backend/gui/utils/validators.py` and adapt the Patient Identifier Validator.
+If you need project resources on backend/gui/config/project_resources.py, adapt those.
+For most use cases it will probably suffice to declare a *Sample Code Regex* in `backend/gui/utils/validators.py` and adapt the *Patient Identifier Validator*.
 Otherwise check section "Customizing LiMeTrack for Your Project" for more detailed information, if you mean to use your own model or apply further adaptions.
 
 ## Run LiMeTrack
@@ -56,19 +57,24 @@ docker compose -f docker-compose-local.yml -f docker-compose-develop.yml up --re
 
 ### Production
 Create a env file env/production.env and configure the variables for your production environment.
+--> Also adapt dash_app/config/config.toml
 ```bash
 docker compose -f docker-compose.yml -f docker-compose-develop.yml up --remove-orphans
 ```
 
-Afterwards, on first build, create a first user for login:
+### Test
+Run a test instance parallel to a already running deve or prod instance
+```bash
+docker compose -f docker-compose-develop.yml -f docker-compose-testing.yml -p saturn-ldw-2025 up --force-recreate -d --build
+```
 
+### Create Superuser
+Afterwards, on first build, create a first user for login:
 ```
 docker exec -it {django-docker-container-name} sh
-
-# now, in the container:
-python manage.py createsuperuser
 ```
-
+In the container:
+python manage.py createsuperuser
 
 ---
 
@@ -85,6 +91,7 @@ You can define your custom data fields or even re-define the model entirely in `
 
 At least make sure the variables SAMPLE_CODE_NAME & PATIENT_IDENTIFIER_NAME are set to the name of the 
 Python variable of your sample code ande your patient identifier name defined in `backend/gui/model.py`.
+If you add fields, always add a verbose_name.
 
 ### Validators
 Validators are to be added/modified in `backend/gui/utils/validators.py`
@@ -93,6 +100,7 @@ Validators are to be added/modified in `backend/gui/utils/validators.py`
 In our reference use case, a single model is split into multiple *sections* 
 Configure these sections in `backend/gui/config/sections.py -> section_dict`. 
 If you don't require sections, declare one section having all the fields.
+Each fields except id and created should be in one section.
 
 ### Permissions
 User's "functional" permissions can be defined for the ability to:
@@ -140,6 +148,7 @@ And toggle `SAMPLE_CODE_CUSTOM_FIELD = True`
 ### --- Dashboard ----
 We integrated Dash into our django framework utilizing django-plotly-dash https://pypi.org/project/django-plotly-dash/
 In case you need more plots than the basic ones we provide here, toggle basic="False" in dash_app/config/config.toml and edit dash_app/ according to your needs.
+Adapt config connection_string="postgresql+psycopg2://admin:admin@db:5432/samples"
 
 ---
 

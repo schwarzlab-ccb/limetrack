@@ -1,14 +1,13 @@
 from django.db import models
 from django.core.validators import MinValueValidator, MaxValueValidator
-from .config.sections import section_dict
+from .config.sections import verbose_section_names
 from .utils import validators
 from .config.model_choices import (LOCALISATION_CHOICE, SITE_CHOICES,
                                    SEX_CHOICES,
                                    TISSUE_TYPES, INTERVENTION_TYPES,
                                    CORRESPONDING_ORGANOID_CHOICES,
                                    GRADING,
-                                   SPL_SEQUENCING_TYPES,
-                                   SPL_STATUS_CHOICES,
+                                   NGS_STATUS_CHOICES,
                                    SCLAB_SEQUENCING_TYPES,
                                    SCLAB_STATUS_CHOICES,
                                    LB_ANALYTE_TYPES,
@@ -16,12 +15,14 @@ from .config.model_choices import (LOCALISATION_CHOICE, SITE_CHOICES,
                                    SPATIAL_METHOD,
                                    SPATIAL_STATUS,
                                    LB_SEQUENCING_STATUS_CHOICES,
-                                   YES_NO_CHOICES)
+                                   YES_NO_CHOICES,
+                                   ENTITIES,
+                                   NGS_ANALYSIS_TYPES)
 
 CHARFIELD_MAXLEN = 200
 
 # must be name of the python variable
-SAMPLE_CODE_NAME = "saturn3_sample_code"
+SAMPLE_CODE_NAME = "sample_code"
 PATIENT_IDENTIFIER_NAME = "patient_identifier"
 
 
@@ -56,8 +57,10 @@ class HistopathologicalSample(models.Model):
         official group/section name + _fields e.g. recruiter_fields
         """
 
-        permissions = [(f"{section}_fields", f"{section} fields permission")
-                       for section in section_dict.keys()]
+        permissions = [
+            (f"{name}_fields",
+             f"{verbose_name} fields permission")
+            for name, verbose_name in verbose_section_names.items()]
 
     # Section: Recruiter - 12 fields ###
 
@@ -76,16 +79,16 @@ class HistopathologicalSample(models.Model):
     died = models.DateField(null=True, blank=True, verbose_name="Died",
                             validators=[validators.check_date])
 
-    saturn3_sample_code = models.CharField(
+    sample_code = models.CharField(
         max_length=CHARFIELD_MAXLEN,
         validators=[validators.check_custom_sample_code],
-        verbose_name="SATURN3 Sample Code",
-        help_text="S3 + Entity - "
-                  "Patient Identifier - "
-                  "Sampling Timepoint - "
-                  "Tissue Type + Order Number - "
-                  "Storage Format - Analyte Type "
-                  "+ Order Number")
+        verbose_name="Sample Code")
+
+    entity = models.CharField(
+        max_length=CHARFIELD_MAXLEN,
+        choices=ENTITIES,
+        verbose_name="Entity"
+    )
 
     note = models.TextField(
         max_length=350,
@@ -110,13 +113,9 @@ class HistopathologicalSample(models.Model):
 
     corresponding_organoid = models.BooleanField(
         verbose_name="Corresponding Organoid",
-        choices=CORRESPONDING_ORGANOID_CHOICES)
+        choices=YES_NO_CHOICES)
 
-    grading = models.CharField(max_length=CHARFIELD_MAXLEN, choices=GRADING,
-                               verbose_name="Grading", blank=True,
-                               null=True)
-
-    # Section: TUM Pathology ###
+    # Section: Pathology ###
 
     tissue_quality = models.IntegerField(
         blank=True, null=True,
@@ -146,267 +145,44 @@ class HistopathologicalSample(models.Model):
         verbose_name="Comment Tumor Cell Content",
         validators=[validators.no_commas_allowed])
 
-    # Section: SPL ###
-    spl_received = models.DateField(
+    # Section: NGS ###
+    ngs_received = models.DateField(
         null=True, blank=True,
         validators=[validators.check_date],
-        verbose_name="SPL Date Received")
+        verbose_name="NGS Date Received")
 
-    spl_status = models.CharField(
+    ngs_status = models.CharField(
         max_length=CHARFIELD_MAXLEN,
         blank=True, null=True,
-        choices=SPL_STATUS_CHOICES,
-        verbose_name="SPL Status")
+        choices=NGS_STATUS_CHOICES,
+        verbose_name="NGS Status")
 
-    spl_sequencing_type = models.CharField(
+    ngs_analysis_type = models.CharField(
         max_length=CHARFIELD_MAXLEN,
         blank=True, null=True,
-        choices=SPL_SEQUENCING_TYPES,
-        verbose_name="SPL Analysis Type")
+        choices=NGS_ANALYSIS_TYPES,
+        verbose_name="NGS Analysis Type")
 
-    # Section: ScLab ###
-    sclab_received = models.DateField(
-        null=True, blank=True, verbose_name="ScLab Date Received",
-        validators=[validators.check_date])
-
-    sclab_extraction_date = (models.
-                             DateField(null=True,
-                                       blank=True,
-                                       verbose_name="ScLab "
-                                       "Extraction Date",
-                                       validators=[validators.check_date]))
-
-    sclab_nuclei_yield = models.IntegerField(
-        null=True,
-        blank=True,
-        validators=[MinValueValidator(0,
-                                      "Positive integers only")],
-        verbose_name="ScLab Nuclei Yield")
-
-    sclab_nuclei_size = models.IntegerField(
-        null=True,
-        blank=True,
-        validators=[
-            MinValueValidator(0, "Percentage value between 0 and 100"),
-            MaxValueValidator(100, "Percentage value between 0 and 100")],
-        verbose_name="ScLab Particles "
-                     "Above 5 µm [%]")
-
-    sclab_status = models.CharField(max_length=CHARFIELD_MAXLEN,
-                                    blank=True, null=True,
-                                    verbose_name="ScLab Status",
-                                    choices=SCLAB_STATUS_CHOICES)
-
-    sclab_sequencing_type = models.CharField(max_length=CHARFIELD_MAXLEN,
-                                             blank=True, null=True,
-                                             verbose_name="ScLab"
-                                                          " Sequencing Type",
-                                             choices=SCLAB_SEQUENCING_TYPES)
-
-    sclab_sorting = models.BooleanField(choices=CORRESPONDING_ORGANOID_CHOICES,
-                                        blank=True, null=True,
-                                        verbose_name="ScLab Sorting")
-    sclab_pool = models.CharField(
-        null=True,
-        blank=True,
-        validators=[validators.sclab_pool_validator],
-        verbose_name="ScLab Pool")
-
-    rna_isle_id = models.CharField(
-        null=True,
-        blank=True,
-        max_length=11,
-        validators=[validators.check_eleven_figures],
-        verbose_name="RNA ILSE ID")
-
-    atac_isle_id = models.CharField(
-        null=True,
-        blank=True,
-        max_length=11,
-        validators=[validators.check_eleven_figures],
-        verbose_name="ATAC ILSE ID")
-
-    sclab_comment = models.TextField(max_length=CHARFIELD_MAXLEN,
-                                     blank=True,
-                                     null=True,
-                                     verbose_name="ScLab Comment",
-                                     validators=[validators.no_commas_allowed]
-                                     )
-
-    # Section: Spatial ###
-    spatial_method = models.CharField(blank=True, null=True,
-                                      verbose_name="Spatial Method",
-                                      choices=SPATIAL_METHOD)
-
-    spatial_status = models.CharField(blank=True, null=True,
-                                      verbose_name="Spatial Status",
-                                      choices=SPATIAL_STATUS)
-
-    xenium_run_date = models.DateField(null=True,
-                                       blank=True,
-                                       verbose_name="Xenium Run Date",
-                                       validators=[validators.check_date])
-
-    xenium_slide_id = models.CharField(blank=True, null=True,
-                                       max_length=10,
-                                       verbose_name="Xenium Slide ID")
-
-    xenium_run_id = models.CharField(
-        max_length=200,
-        blank=True, null=True,
-        verbose_name="Xenium Run ID")
-
-    xenium_panel_id = models.CharField(
-        max_length=100,
-        blank=True, null=True,
-        verbose_name="Xenium Panel ID")
-
-    merscope_run_date = models.DateField(blank=True, null=True,
-                                         validators=[validators.check_date],
-                                         verbose_name="Merscope Run Date")
-
-    merscope_run_id = models.CharField(
-        max_length=200,
-        blank=True, null=True,
-        verbose_name="Merscope Run ID")
-
-    merscope_panel_id = models.CharField(
-        max_length=100,
-        blank=True, null=True,
-        verbose_name="Merscope Panel ID")
-
-    dv_200 = models.IntegerField(
-        blank=True, null=True,
-        max_length=3,
-        verbose_name="DV200",
-        validators=[
-            MinValueValidator(0, "Percentage value between 0 and 100"),
-            MaxValueValidator(100, "Percentage value between 0 and 100")],
-                              )
-
-    spatial_comment = models.TextField(blank=True, null=True,
-                                       verbose_name="Spatial Comment",
-                                       validators=[(validators
-                                                    .no_commas_allowed)])
-
-    # Section: LB ###
-    lb_analyte_type = models.CharField(max_length=CHARFIELD_MAXLEN,
-                                       blank=True, null=True,
-                                       verbose_name="LB Analyte Type",
-                                       choices=LB_ANALYTE_TYPES)
-
-    lb_panel_r1 = models.CharField(blank=True, null=True,
-                                   verbose_name="LB Panel R1")
-
-    lb_panel_r2 = models.CharField(blank=True, null=True,
-                                   verbose_name="LB Panel R2")
-
-    lb_sequencing_status = models.CharField(
-        blank=True, null=True,
-        verbose_name="LB Sequencing Status",
-        choices=LB_SEQUENCING_STATUS_CHOICES)
-
-    lb_received = models.DateField(null=True,
-                                   blank=True, verbose_name="LB Date Received",
-                                   validators=[validators.check_date])
-
-    lb_sample_volume = models.DecimalField(
+    ngs_sequencing_started = models.DateField(
         null=True, blank=True,
-        max_digits=4, decimal_places=1,
-        validators=[MinValueValidator(0, "Positive decimals only")],
-        verbose_name="LB Sample"
-                     " Volume [ml]")
+        validators=[validators.check_date],
+        verbose_name="NGS Sequencing Started")
 
-    lb_date_of_isolation = models.DateField(null=True,
-                                            blank=True,
-                                            verbose_name="LB Date "
-                                                         "of Isolation",
-                                            validators=[validators.check_date])
-
-    lb_total_isolated_cfdna = \
-        models.DecimalField(null=True, blank=True,
-                            verbose_name="LB Total Isolated cfDNA [ng]",
-                            max_digits=4, decimal_places=2,
-                            validators=[
-                                MinValueValidator(0, "Positive values only"),])
-
-    lb_status = models.CharField(max_length=CHARFIELD_MAXLEN,
-                                 blank=True, null=True,
-                                 verbose_name="LB Status",
-                                 choices=LB_STATUS_CHOICES)
-
-    # Section: OmicsDatapaths ###
-
-    request_execution_of = models.CharField(
-        blank=True,
-        null=True,
-        verbose_name="Request Execution of"
-    )
-
-    cell_ranger_arc_run = models.CharField(
-        blank=True,
-        null=True,
-        verbose_name="Cellranger-arc Run",
-        # validators=[validators.check_date]
-    )
-
-    sc_analysis_status = models.CharField(
-        blank=True,
-        null=True,
-        verbose_name="ScAnalysis Status",
-        # choices=SCANALYSIS_CHOICES
-        )
-
-    s3_bucket_status = models.BooleanField(
-        choices=YES_NO_CHOICES,
+    comment_ngs = models.TextField(
         blank=True, null=True,
-        verbose_name="S3 Bucket Status")
+        verbose_name="Comment NGS",
+        validators=[validators.no_commas_allowed])
 
-    scrna_r1 = models.CharField(
+    # Section: Data ###
+    data_path = models.CharField(
         blank=True,
         null=True,
-        verbose_name="ScRNA R1")
+        verbose_name="Data Path")
 
-    scrna_r2 = models.CharField(
+    data_alignment_reference = models.CharField(
         blank=True,
         null=True,
-        verbose_name="ScRNA R2")
-
-    scatac_r1 = models.CharField(
-        blank=True,
-        null=True,
-        verbose_name="ScATAC R1")
-
-    scatac_r2 = models.CharField(
-        blank=True,
-        null=True,
-        verbose_name="ScATAC R2")
-
-    scatac_i2 = models.CharField(
-        blank=True,
-        null=True,
-        verbose_name="ScATAC I2")
-
-    wgs_r1 = models.CharField(
-        blank=True,
-        null=True,
-        verbose_name="WGS R1")
-
-    wgs_r2 = models.CharField(blank=True,
-                              null=True,
-                              verbose_name="WGS R2")
-
-    wgs_bam = models.CharField(blank=True,
-                               null=True,
-                               verbose_name="WGS bam")
-
-    wgs_vcf = models.CharField(blank=True,
-                               null=True,
-                               verbose_name="WGS vcf")
-
-    wgs_ref = models.CharField(blank=True,
-                               null=True,
-                               verbose_name="WGS Reference")
+        verbose_name="Data Alignment Reference")
 
     # Timestamp ###
 
